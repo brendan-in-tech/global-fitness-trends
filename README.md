@@ -1,31 +1,52 @@
-# FitScope  
-**Analyzing global demand for digital fitness experiences (2018–2023)**  
+# FitScope
 
-This project explores how interest in workouts, gyms, and home-based fitness has evolved using Google Trends data. The analysis normalizes and visualizes worldwide search interest to uncover patterns in consumer behavior and the long-term shift toward digital fitness.  
+**How searches for workouts moved from the gym to the living room and back, March 2018 to March 2023.**
 
-## Goals  
-- Measure global and regional trends for fitness-related keywords  
-- Compare in-person vs. digital fitness interest over time  
-- Identify which countries show the strongest growth in home-workout demand  
+Google Trends data in pandas and matplotlib. Each number is search interest from 0 to 100, not a count of searches.
 
-## Data  
-All data comes from Google Trends and is included in the `data/` folder:  
-- `workout.csv` — global interest in “workout”  
-- `three_keywords.csv` — global interest in “home workout,” “gym workout,” and “home gym”  
-- `workout_geo.csv` — five-year average by country  
-- `three_keywords_geo.csv` — five-year averages for the same three keywords by country  
+## What the data shows
 
-## Method  
-- Loaded and cleaned data using pandas  
-- Normalized by year to compare relative interest  
-- Visualized keyword trends with matplotlib  
+Average interest by year:
 
-## Example Insights  
-- Home-workout searches peaked during 2020 and remained above pre-COVID levels  
-- Interest in “gym workout” recovered slower but stabilized post-2022  
-- Southeast Asia shows the fastest growth in home-based fitness demand  
+| Search | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 |
+|---|---|---|---|---|---|---|
+| home workout | 11.7 | 12.3 | **27.2** | 17.2 | 13.3 | 14.7 |
+| gym workout | 16.1 | 16.4 | 14.2 | 14.7 | 18.3 | **20.7** |
+| home gym | 9.4 | 9.8 | **19.9** | 15.9 | 12.7 | 13.0 |
 
-## Tech Stack  
-- Python 3  
-- pandas  
-- matplotlib  
+- **"Workout" and "home workout" both peaked in April 2020.** Home workout reached 82.
+- **Home workout fell back** to 13.3 by 2022, a little above 2019.
+- **Gym workout ended highest,** peaking at 22 in January 2023.
+- **The United States searched "workout" most** over the five years, followed by Canada and Australia.
+
+2018 starts in March and 2023 ends in March, so those two years are partial.
+
+## Run it
+
+```bash
+git clone https://github.com/brendan-in-tech/global-fitness-trends.git
+cd global-fitness-trends
+python3 -m venv .venv
+source .venv/bin/activate
+pip install pandas matplotlib notebook
+jupyter notebook notebook.ipynb
+```
+
+## Data
+
+| File | What is in it |
+|---|---|
+| `data/workout.csv` | "workout", worldwide by month |
+| `data/three_keywords.csv` | The three searches above, by month |
+| `data/workout_geo.csv` | "workout" by country, 2018–2023 |
+| `data/three_keywords_geo.csv` | The three searches by country, 2018–2023 |
+
+## Limits
+
+- Country files hold one figure for the whole period, so they cannot show growth over time.
+- Many small countries have no value.
+- The notebook adds up each year's months. The table above uses averages, so partial years can be compared.
+
+## License
+
+No license has been chosen yet.
