@@ -6,6 +6,8 @@ Google Trends data in pandas and matplotlib. Each number is search interest from
 
 ## What the data shows
 
+<p align="center"><img src="docs/searches.png" width="760" alt="Line chart of monthly search interest: home workout peaks at 82 in April 2020, and all three searches end between 12 and 19 in March 2023"></p>
+
 Average interest by year:
 
 | Search | 2018 | 2019 | 2020 | 2021 | 2022 | 2023 |
